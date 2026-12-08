@@ -1,0 +1,33 @@
+.error-message {
+    min-height: 1.25rem;
+    margin-top: 0.25rem;
+    color: #dc2626;
+    font-size: 0.875rem;
+}
+
+input.invalid,
+select.invalid {
+    border: 2px solid #dc2626;
+    background: #fef2f2;
+    outline: none;
+}
+
+.film-item {
+    background: #fff;
+    border-color: #cbd5e1;
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+.film-item.watched {
+    background: #ecfdf5;
+    border-color: #86efac;
+    opacity: 0.75;
+}
+
+.film-item.watched span {
+    text-decoration: line-through;
+}
+
+button {
+    cursor: pointer;
+}

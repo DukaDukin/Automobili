@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automobili</title>
+    <link rel="stylesheet" href="dist/output.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body class="bg-slate-100 text-slate-800">
+    <main class="mx-auto max-w-3xl space-y-6 p-4">
+        <h1 class="text-3xl font-bold">Automobili</h1>
+        <div id="hint" class="flex items-center gap-3 rounded bg-amber-100 p-3 text-sm">
+            <p class="flex-1">Savjet: tipka Esc u polju za pretragu briše upisani pojam.</p>
+            <button id="hint-close" type="button" class="rounded px-2 py-1">Zatvori</button>
+        </div>
+
+        <form id="add-form" class="space-y-3 rounded bg-white p-4 shadow" novalidate>
+            <h2 class="text-xl font-semibold">Dodaj automobil</h2>
+            <div>
+                <label for="title" class="block text-sm font-medium">Marka i model</label>
+                <input id="title" name="title" type="text" placeholder="Npr. Volkswagen Golf" class="w-full rounded border border-slate-300 px-2 py-2" required minlength="2" aria-describedby="title-error">
+                <p id="title-error" class="error-message" aria-live="polite"></p>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                    <label for="genre" class="block text-sm font-medium">Vrsta goriva</label>
+                    <select id="genre" name="genre" class="w-full rounded border border-slate-300 px-2 py-2" required aria-describedby="genre-error">
+                        <option value="">Odaberi gorivo</option>
+                        <option value="Benzin">Benzin</option>
+                        <option value="Dizel">Dizel</option>
+                        <option value="Hibrid">Hibrid</option>
+                        <option value="Električni">Električni</option>
+                    </select>
+                    <p id="genre-error" class="error-message" aria-live="polite"></p>
+                </div>
+                <div>
+                    <label for="minutes" class="block text-sm font-medium">Godina proizvodnje</label>
+                    <input id="minutes" name="minutes" type="number" placeholder="Npr. 2020" class="w-full rounded border border-slate-300 px-2 py-2" required min="1886" max="2026" step="1" aria-describedby="minutes-error">
+                    <p id="minutes-error" class="error-message" aria-live="polite"></p>
+                </div>
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+                <input name="watched" type="checkbox"> U mom vlasništvu
+            </label>
+            <button type="submit" class="rounded bg-indigo-700 px-4 py-2 font-medium text-white hover:bg-indigo-800">Dodaj automobil</button>
+            <p id="message" aria-live="polite" class="text-sm text-green-700"></p>
+        </form>
+
+        <section class="space-y-3 rounded bg-white p-4 shadow">
+            <h2 class="text-xl font-semibold">Popis automobila</h2>
+            <div class="grid gap-3 sm:grid-cols-3">
+                <input id="search" type="search" placeholder="Pretraži marku ili model" aria-label="Pretraga" class="rounded border border-slate-300 px-2 py-2 sm:col-span-1">
+                <select id="genre-filter" aria-label="Filtriranje po gorivu" class="rounded border border-slate-300 px-2 py-2">
+                    <option value="all">Sva goriva</option>
+                </select>
+                <select id="sort" aria-label="Sortiranje" class="rounded border border-slate-300 px-2 py-2">
+                    <option value="title">Marka i model: A–Ž</option>
+                    <option value="minutes-asc">Godina: od starijeg</option>
+                    <option value="minutes-desc">Godina: od novijeg</option>
+                </select>
+            </div>
+            <p id="counter" class="text-sm text-slate-600"></p>
+            <ul id="list" class="space-y-2"></ul>
+            <p id="empty" hidden class="rounded bg-slate-100 p-4 text-center text-slate-500">Nema automobila koji odgovaraju odabiru.</p>
+        </section>
+    </main>
+</body>
+</html>
